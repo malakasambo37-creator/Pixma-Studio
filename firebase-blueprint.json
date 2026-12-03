@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile for Pixma Studio.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the studio workspace."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional avatar URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "DesignProject": {
+      "title": "DesignProject",
+      "description": "UI/UX and graphic design project containing Figma-style frames and PixelLab-editable layers.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Project title."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["UI/UX", "Icon Pack", "Social", "Wireframe", "Custom"],
+          "description": "Project category."
+        },
+        "canvasPreset": {
+          "type": "string",
+          "description": "Initial frame preset name."
+        },
+        "showGrid": {
+          "type": "boolean",
+          "description": "Whether the canvas alignment grid is visible."
+        },
+        "snapEnabled": {
+          "type": "boolean",
+          "description": "Whether smart snapping is active."
+        },
+        "frames": {
+          "type": "array",
+          "description": "Bounded list of artboard frames (max 20)."
+        },
+        "nodes": {
+          "type": "array",
+          "description": "Bounded list of design layers (max 150)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "canvasPreset",
+        "showGrid",
+        "snapEnabled",
+        "frames",
+        "nodes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StyleToken": {
+      "title": "StyleToken",
+      "description": "Reusable color or gradient token in the user's design system.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Token name."
+        },
+        "primaryHex": {
+          "type": "string",
+          "description": "Primary hex color string."
+        },
+        "secondaryHex": {
+          "type": "string",
+          "description": "Optional secondary hex color for gradients."
+        },
+        "gradientEnabled": {
+          "type": "boolean",
+          "description": "Whether gradient mode is active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "primaryHex",
+        "gradientEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile document."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/DesignProject" },
+      "description": "User-owned design projects with frames and layers."
+    },
+    "/users/{userId}/styles/{styleId}": {
+      "schema": { "$ref": "#/entities/StyleToken" },
+      "description": "User-owned design system color and gradient tokens."
+    }
+  }
+}

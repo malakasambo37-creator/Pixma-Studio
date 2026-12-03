@@ -1,0 +1,6 @@
+{
+  "name": "Pixma Studio",
+  "description": "Aplikasi desain UI/UX dan grafis bergaya Figma dengan antarmuka intuitif ala PixelLab, lengkap dengan frame, layer, komponen, prototipe, dan template ikon UI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
